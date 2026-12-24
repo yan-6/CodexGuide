@@ -32,6 +32,7 @@ permalink: /advanced/
 11. [排障手册](./11-troubleshooting.md)
 12. [Codex Memories：让 Codex 记住以前的工作](./12-memories.md)
 13. [Computer History：找回最近在电脑上做过的事](./13-computer-history.md)
+14. [GPT-6.3 Astra 与 Persistent mode 上手指南](./14-gpt-63-astra-guide.md)
 
 ## 按需求阅读
 
@@ -44,6 +45,7 @@ permalink: /advanced/
 - 想组织长期或并行任务：阅读[自动线程管理](./08-thread-management.md)。
 - 想让 Codex 在新聊天中继续使用以前的工作经验：阅读 [Codex Memories](./12-memories.md)。
 - 想找回最近看过的文件、网页或工作进度：阅读 [Computer History](./13-computer-history.md)。
+- 想上手 GPT-6.3 Astra、音视频原生理解和 `∞` Persistent mode：阅读 [GPT-6.3 Astra 与 Persistent mode 上手指南](./14-gpt-63-astra-guide.md)。
 - 想在团队中推广 Codex：阅读[团队实践](./10-team-playbook.md)。
 
 ## 学完能做到什么
@@ -61,6 +63,7 @@ permalink: /advanced/
 - 提供排障手册。帮助你快速定位和解决问题。
 - 了解 Memories。让 Codex 在新的聊天中继续使用以前工作中整理出的有用信息。
 - 了解 Computer History。在 macOS 上查找、回顾和清理最近的电脑活动。
+- 了解 GPT-6.3 Astra 与 Persistent mode。知道何时切旗舰模型、如何用音视频自检并稳妥跑完长周期任务。
 
 ## 下一步
 

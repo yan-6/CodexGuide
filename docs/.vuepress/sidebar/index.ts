@@ -71,6 +71,7 @@ export default sidebar({
         "11-troubleshooting.md",
         "12-memories.md",
         "13-computer-history.md",
+        "14-gpt-63-astra-guide.md",
       ],
     },
   ],
