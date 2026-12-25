@@ -61,6 +61,8 @@ Codex 是 OpenAI 官方出品的智能体，能够读项目、写代码、运行
 - 使用 [Codex Memories](../advanced/12-memories.md) 延续以前的工作经验
 - 使用 [Computer History](../advanced/13-computer-history.md) 找回最近的文件和工作进度
 - 使用 [GPT-6.3 Astra 与 Persistent mode](../advanced/14-gpt-63-astra-guide.md) 处理音视频理解与长周期自主任务
+- 使用 [Skydive](../advanced/15-skydive-guide.md) 通过语音和文字实时控制电脑并守住安全边界
+- 理解 [Chat 与 Work 合并及共享额度](../advanced/16-chat-work-shared-usage.md)，分清入口分工并合理规划用量
 
 ### **[实战案例](/recipes/)** 
 

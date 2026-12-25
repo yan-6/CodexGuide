@@ -3,7 +3,7 @@ description: "GPT-6.3 Astra 与 Persistent mode（∞）上手指南，说明模
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-12-24。本文参考 [GPT-6.3 Astra 发布说明](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra)、[Models 官方文档](https://learn.chatgpt.com/docs/models)、[ChatGPT & Codex Changelog](https://learn.chatgpt.com/docs/changelog) 与 [Codex CLI 官方仓库](https://github.com/openai/codex) 整理。不同账号套餐、地区和客户端版本可见的档位与功能可能有所差异，请以当前客户端为准。
+官方资料最后核对日期：2026-12-25。本文参考 [GPT-6.3 Astra 发布说明](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra)、[Models 官方文档](https://learn.chatgpt.com/docs/models)、[Pricing 官方文档](https://learn.chatgpt.com/docs/pricing)、[ChatGPT & Codex Changelog](https://learn.chatgpt.com/docs/changelog) 与 [Codex CLI 官方仓库](https://github.com/openai/codex) 整理。不同账号套餐、地区和客户端版本可见的档位与功能可能有所差异，请以当前客户端为准。
 :::
 
 # GPT-6.3 Astra 与 Persistent mode 上手指南
@@ -153,6 +153,10 @@ GPT-6.3 Astra 可以直接处理**音频录音**和**视频画面**，并且把�
 - **会议/访谈复盘**：直接上传语音备忘录或讨论录音，让它区分“已拍板的结论”和“语气上还有分歧/待确认的事项”。
 - **产品演示质检**：上传一段带旁白的产品 Demo 视频，让它核对每一步旁白解说和屏幕实际点击是否一致。
 
+::: tip 音视频怎么算 token？
+在 GPT-6.3 Astra 中，音频和视频都按**输入 token** 计费，**没有额外视频附加费**：视频采样帧按图片输入计入，处理的音频按 **每秒 20 个 input tokens** 计入。上传长视频前建议裁剪到关键片段，既提速也省额度。
+:::
+
 ---
 
 ## 扩大上下文窗口（272k → 872k）
@@ -169,6 +173,21 @@ model_context_window = 872000
 ::: tip 按需调大即可
 上下文拉得越大，单次请求可能携带的历史 token 越多、响应速度也会变慢。日常项目保持默认 `272,000` 即可，确实需要一次装入海量上下文时再调高，或放进单独的 profile 按需启用（详见 [配置文件 config.toml](./09-config-toml.md)）。
 :::
+
+---
+
+## 额度与费率参考
+
+在选型和开启 Fast / Persistent mode 前，可以用下面这组官方数据（核对日期：2026-12-25）建立直觉：
+
+| 维度 | `GPT-6.3 Astra` | `GPT-6.2 Sol` | 说明 |
+| --- | --- | --- | --- |
+| Plus / Standard Business 5 小时本地消息估算 | 约 `18–150` 条 | 约 `17–180` 条 | 非固定条数，取决于上下文与任务复杂度；Pro 套餐目前无固定 5 小时上限 |
+| Standard 速度 Credit 费率（每 1M tokens，输入 / 缓存输入 / 输出） | `200 / 10 / 1,000` credits | `50 / 2.5 / 250` credits | 同等 token 下，Astra 约为 Sol 的 **4 倍** |
+| Standard 速度 USD 按量参考（每 1M tokens，输入 / 缓存输入 / 输出） | `$8 / $0.40 / $40` | `$2 / $0.10 / $10` | 仅适用于对应 USD 按量计费协议，不用于直接换算订阅内含消息数 |
+| Fast 模式消耗倍率 | `2x` | `2x` | ChatGPT Business 在 `2026-12-31` 前 Fast 暂按 Standard 费率计费 |
+
+> 更完整的 ChatGPT 与 Codex 共享额度规则、上限处理与省额策略，请看 [Chat 与 Work 合并及共享额度指南](./16-chat-work-shared-usage.md)。
 
 ---
 
@@ -194,6 +213,6 @@ model_context_window = 872000
 
 ## 下一步
 
-- 想先了解 token 消耗、Prompt Caching 和额度计算规则，可以回看 [理解费用与上下文](./01-cost-context.md)。
-- 想把长任务放到隔离目录并管理多个并行会话，参考 [自动线程管理](./08-thread-management.md)。
-- 准备动手实战？前往 [实战案例库](../recipes/00-index.md) 查看真实工作流演示。
+- 下一步：[Skydive 上手指南：用语音和文字实时控制电脑](./15-skydive-guide.md)。
+- 想弄清 ChatGPT 与 Codex 的共享额度规则与省额策略，继续阅读 [Chat 与 Work 合并及共享额度指南](./16-chat-work-shared-usage.md)。
+- 想回看 token 消耗、Prompt Caching 和基础上下文管理，参考 [理解费用与上下文](./01-cost-context.md)。

@@ -72,6 +72,8 @@ export default sidebar({
         "12-memories.md",
         "13-computer-history.md",
         "14-gpt-63-astra-guide.md",
+        "15-skydive-guide.md",
+        "16-chat-work-shared-usage.md",
       ],
     },
   ],
